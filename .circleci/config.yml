@@ -33,6 +33,7 @@ jobs:
       - run:
           name: Checkout AtomSpace
           command: git clone --depth 1 https://github.com/opencog/atomspace /ws/atomspace
+      - run:
           name: Install AtomSpace
           command: |
             mkdir -p /ws/atomspace/build
