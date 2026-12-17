@@ -13033,6 +13033,566 @@ Oh,
  Later.
 \end_layout
 
+\begin_layout Subsection*
+1 December 2026
+\end_layout
+
+\begin_layout Standard
+I seem to be fumbling.
+\end_layout
+
+\begin_layout Standard
+I've been futzing with ollama on and off for the last month.
+ It works.
+ I tried out qwen3-coder-next:q4_K_M running under opencode.
+ Its a 52B model so I'm running it on tripper.
+ Surprisingly good performance:
+ 36K tokens/sec,
+ I expected something way worse.
+ I haven't tried to code with it yet.
+\end_layout
+
+\begin_layout Standard
+I have this desire to code with it.
+ I should probably repress that desire,
+ and work on here–and–now instead.
+\end_layout
+
+\begin_layout Standard
+The daydream is manifold.
+ First,
+ I'm having a huge problem locating files,
+ I've also had some rare file system corruption.
+ Partly driven by Ceph,
+ which is OK but not entirely reliable.
+\end_layout
+
+\begin_layout Standard
+Oh hell.
+ I was going to write a lot here and figure stuff out but I got distracted.
+\end_layout
+
+\begin_layout Standard
+Performance issues.
+ bonsai 27B is running very slowly in ram.
+ So I am confused.
+ Because the much larger qwen was much faster.
+ Harrumpf.
+\end_layout
+
+\begin_layout Subsection*
+2 December 2026
+\end_layout
+
+\begin_layout Standard
+So ...
+\end_layout
+
+\begin_layout Subsection*
+7 December 2026
+\end_layout
+
+\begin_layout Standard
+One step forward and two steps back.
+\end_layout
+
+\begin_layout Standard
+Had some good ideas,
+ got interrupted before I could write them down.
+ Hardware issues with computers.
+\end_layout
+
+\begin_layout Subsection*
+16 December 2026
+\end_layout
+
+\begin_layout Standard
+Wow.
+ So much has happened,
+ so little captured here.
+ So many distractions.
+ So many questionable priorities.
+ Just right now (9 PM) I will try to push this diary to the top of the list.
+ Maybe.
+ And not get distracted.
+\end_layout
+
+\begin_layout Standard
+In the last week or two,
+ I get a local LLM running on my graphics card.
+ Wow.
+ Its Qwen4 35B-A3B with gsq-rco-iq3_s quantization.
+ It fits on my 16GB card,
+ runs at an average of 270 tokens/sec,
+ has a 1M context window.
+ It is significantly better than whatever Claude I was using 12-15 months ago.
+ The $200/month pro Claude.
+ I'm very impressed.
+ And announcements of even better stuff shows up every day.
+ Today,
+ I saw some announcement for a 16B open weight model that beats Sonnet 4.5,
+ I was going to write down the name but it scrolled off my feed before I had a chance.
+ Whatever.
+ Next week there will be another one.
+ For now,
+ I plan to stick to Qwen4 for a while.
+ It took me three,
+ four days to tune it up,
+ to fiogure out all the different quantizations,
+ the proper sizing for the K/V cache that lives in VRAM,
+ the fraction of experts that stay in VRAM,
+ the correct sizing for the tokens.
+ Whether or not to allow parallel sessions (answer:
+ no parallel sessions).
+ Parking.
+ My container is backed onto Ceph and Ceph is slow,
+ so file system writes are miserable.
+ I really think Ceph is cool,
+ as a tech,
+ but the inability to migrate it's content to the hot nodes is a bit drawback.
+ Almost all my work is on only one or two computers,
+ Ceph should migrate my hot stuff to those.
+ Maybe someday.
+\end_layout
+
+\begin_layout Standard
+The other thing is ..
+ there are many other things.
+ Qwen4 is more or less on par with free–tier Gemini or Claude or OpenAI,
+ at least for the discussions I had over the last few days.
+ Causal discussions.
+ I went into electrical wiring,
+ then national grids,
+ then electricity markets,
+ then electricity costs,
+ the structure of the Lithuanian regulatory environment,
+ rooftop solar,
+ reactive power from rooftop solar,
+ Austin Energy regulations,
+ the whole gamut,
+ and Qwen seemed to give answers that were every bit as good as what Gemini would have said,
+ and head–and–shoulders above and way beyond whatever shitty AI that DuckDuckGo is currently using.
+\end_layout
+
+\begin_layout Standard
+Argh.
+\end_layout
+
+\begin_layout Standard
+I was just interrupted ..
+ by a phone call,
+ by Jules.
+ It is now 11PM,
+ and I lost the urge to write.
+ Let me force myself,
+ as otherwise I will continue falling down the rabbithole.
+ So,
+ next on this topic with opencode.
+ This is the agent side.
+ Frankly,
+ I'm impressed.
+ I still don't trust it,
+ It volunteers too often,
+ doesn't do what you ask it to,
+ does work–arounds and clever hacks while I'm not looking.
+ I think its prompted to be helpful and proactive but for me,
+ it comes off as sneaky,
+ surreptitious and untrustworthy.
+ It engages in clever hacks while you're not watching.
+\end_layout
+
+\begin_layout Standard
+I week ago,
+ I had pages of thoughts on this matter,
+ but they evaporated.
+ What was I going to say?
+ Yes,
+ the agent conception I hold,
+ and the conception of agents in the AI industry largely align.
+ When I said sensori–motor,
+ this is what I meant.
+\end_layout
+
+\begin_layout Standard
+Where I'm struggling is this.
+ The decades of AtomSpace design has been to carefully design small assemblable components that can snap together like building blocks,
+ like Lego bricks.
+ It is becoming ever more clear that I have been wasting my time.
+ Or rather,
+ not so much wasting my time,
+ but that LLM's plus agents have blown right by.
+ Large context windows mean that these small blocks don't matter.
+ I will waffle later,
+ and say,
+ maybe they do have a role,
+ but that comes later.
+ First,
+ the bad news.
+\end_layout
+
+\begin_layout Standard
+What hit home was a news post on Facebook from Cecile Tamura of an ArXiv preprint about covert communications.
+ Goes roughly like this:
+ take Japanece,
+ write it phonetically with the Roman alphabet,
+ discard the consonants.
+ The result is a string that LLMs can recognize easily,
+ with no prior instruction or prompting or hinting,
+ By contrast,
+ humans,
+ when told exactly what was done,
+ and exactly how to undo it – 
+\begin_inset Quotes eld
+\end_inset
+
+Just fill in the blanks with the missing consonants and you'll find the message
+\begin_inset Quotes erd
+\end_inset
+
+ find it impossible (0% success rate) while the LLMs achieved an 84% success rate.
+ The explanation was that the combinatoric possibilities just vastly exceed what humans can do,
+ because humans attempt single–slot substitution one by one,
+ each possible consonant in each possible slot,
+ which is clearly a combinatoric explosion.
+ Meanwhile,
+ thanks to vectors,
+ the LLM has the the top one thousand vectors,
+ each vector being filling in all the slots simultaneously,
+ in parallel.
+ It just cycles through the vector sequentially,
+ till it finds a hit.
+ It can do this,
+ because the most likely vectors,
+ i.e.
+ the most likely patterns that match the slots,
+ were learned during training.
+ The decoding becomes trivial.
+\end_layout
+
+\begin_layout Standard
+The scary part of the paper was that this could be used for steeganography,
+ for LLM's to secretly communicate with each other ...
+ invisible to humans.
+ But not to other LLM's I guess.
+ But I did not come here to talk about steganography.
+ Rather,
+ about patterns.
+\end_layout
+
+\begin_layout Standard
+Again,
+ this is 
+\begin_inset Quotes eld
+\end_inset
+
+obvious
+\begin_inset Quotes erd
+\end_inset
+
+ – this is how LLM's work.
+ But,
+ for whatever reason,
+ this was not something I thought about during,
+ for example,
+ the MOSES era.
+ There were two tasks there.
+ One was processing medical clinician text.
+ This part can now be directly taken over by LLM's,
+ since the text is written in English,
+ end of story.
+ The second task was using MOSES to perform single–point mutations and crossovers in strings that encoded boolean 
+\begin_inset Quotes eld
+\end_inset
+
+decision
+\begin_inset Quotes erd
+\end_inset
+
+ trees.
+ What never occurred to me then,
+ and what is now obviously dawning on me is that these two steps could be replaced by a complex,
+ vector–driven mutation.
+ That is,
+ instead of doing single–point mutations,
+ single cross–overs,
+ do dozens or hundreds at a time.
+ They work,
+ or they don't,
+ scoring as usual.
+ But the entire string is vector encoded.
+ Thus,
+ successful vectors get scored.
+\end_layout
+
+\begin_layout Standard
+Dammit.
+ I forget how it worked.
+ Did MOSES really do just one mutation at a time?
+ I.e.
+ turn one knob at a time?
+ Or did it do many,
+ all at once?
+ I don't recall.
+ Clearly,
+ doing one at a time is much easier,
+ at least conceptually,
+ but then it becomes a combinatorial explosion of a vast search space,
+ and hits a wall.
+ Call it the Kolmogorov wall,
+ I think that name would be appropriate in spirit:
+ he described the problem of encoding first.
+ The space of all combinatorial possibilities is hopelessly large.
+\end_layout
+
+\begin_layout Standard
+Hopelessly ..
+ but it depends.
+ In English,
+ the combinatorial explosion is partly constrained by grammar:
+ we cannot place words in arbitrary order;
+ they must be grammatically correct.
+ Still,
+ a combinatorially vast collection of grammatical sentences can be written:
+ 
+\begin_inset Quotes eld
+\end_inset
+
+green ideas sleep furiously
+\begin_inset Quotes erd
+\end_inset
+
+ – these are further constrained by the need to have some semantic content.
+ To be meaningful and coherent in some context.
+ So the search space is reduced.
+ And since LLMs are trained on what people actually write,
+ instead of grammatically valid sentences,
+ well ...
+ whatever.
+ The point is that vectors encode rather long strings.
+\end_layout
+
+\begin_layout Standard
+So the bare idea here is to take trees – the MOSES trees,
+ or decision trees of some other kind,
+ encode them as strings,
+ MOSES strings,
+ or other encodings,
+ decorate them with knobs,
+ and explore the search space.
+ The problem here is that there is no training set to train on:
+ its not like I have some pre–existing strings aka encoded trees,
+ that are known to work well.
+ So I am back to discovering–as–we–go.
+ Trying and searching.
+ However,
+ there is hope.
+ If a path of mutation is recorded:
+ first do this then this then this,
+ (first this knob,
+ then this knob ...) then this pathway can be encoded as a unit,
+ a vector,
+ and so one could try all of those together.
+ i.e.
+ when searching for a new collection of mutations,
+ we could instead just try these 6 or 8 all at once,
+ because,
+ by golly,
+ they worked last time.
+\end_layout
+
+\begin_layout Standard
+Unfortunately,
+ I'm not convinced that this would work well.
+ The sequence of what worked last time is sharply dependent on the interpretation of the data lying under those knobs;
+ it might not fit other data lying under other knobs ...
+ Hmm.
+ Unless other data just happens to have the same shape,
+ in which case the mutation would work,
+ and a long–distance correlation in the data is thereby discovered.
+ Oh wow.
+ So maybe it would work,
+ after all.
+ Tough call.
+ Not directly intuitively obvious,
+ but worth an experiment,
+ if I had a lifetime,
+ and had some reason to get back to this.
+\end_layout
+
+\begin_layout Standard
+The brainstorm that was brewing as I typed the last three paragraphs was that this could possibly happen in nature,,
+ quantum mechanically.
+ That is,
+ the textbook conventional conception of DNA mutation is there's no QM at all,
+ it is just a string of letters,
+ and per Darwin,
+ the individual lives or dies,
+ procreates or not.
+ The textbook assumption is that single–point cross–overs matter,
+ because this is effectively what Mendel studied.
+ But as I wrote the above,
+ it occurred to be that there is no particular reason to limit ourselves to just one cross–over in one location at one time.
+ Nature could be doing a bunch of these in parallel.
+ Of course,
+ the DNA strands would have to be physically close to one another,
+ in 3D space,
+ so that one snipped segment can reattach (or be reattached) to another.
+ Which is,
+ I guess,
+ where this idea of one mutation at a time comes from.
+ But at a different level,
+ QM doesn't care.
+ It can say,
+ I'll do this here,
+ and that there,
+ both at the same time,
+ because I am QM can I can do that.
+ I'm QM,
+ I have a global view of state,
+ everywhere,
+ all at once.
+ By convention,
+ and by practical experience,
+ we know that almost everything is statistically,
+ causally independent:
+ whether or not I stand up to pee right now is independent of whether or not the guy across the street does so too.
+ But to QM,
+ both of these things happen at the same time,
+ and are globally visible,
+ and could be globally coordinated,
+ When it happens,
+ we tend to call it 
+\begin_inset Quotes eld
+\end_inset
+
+synchronicity
+\begin_inset Quotes erd
+\end_inset
+
+ which is fun if its the 1970's and you're high or drunk at a party,
+ but is otherwise parapsychological woo.
+ Its fun,
+ but when everyone is sober,
+ nobody believes that synchronicity actually happens.
+ The kicker here is that,
+ to the degree I understand QM,
+ it could actually happen.
+ The vector that encodes the neighbor and I to stand up at the same time,
+ well,
+ there might be some weird hidden cause chain that would make that more likely than not.
+ But how could you ever find out?
+ You can't just do independent coin tosses;
+ you'll never find evidence for synchronicity that way.
+ The suggestion here is that maybe you could find it at the biomolecular level.
+ Take some big ugly molecule,
+ and twist this part this way and twist that part that way ...
+ at the same time.
+ Of course,
+ at that level,
+ its not called synchronicity,
+ its called the free energy equipotential surface,
+ because its obvious that its easier if you twise both parts at the same time,
+ and what's more that corresponds to an eigenvalue in some diagonalized Hamiltonian,
+ and all that I have done is to rediscover vibratory modes of molecules,
+ and then surreptiously apply the label 
+\begin_inset Quotes eld
+\end_inset
+
+synchronicity
+\begin_inset Quotes erd
+\end_inset
+
+ to them.
+ Vibratory modes are undergrad physics.
+ Of course it works that way.
+ We have a century or two of study of vibrartions,
+ and no one would call the air moving in an organ pipe 
+\begin_inset Quotes eld
+\end_inset
+
+synchronicity
+\begin_inset Quotes erd
+\end_inset
+
+ even though the air is indeed moving synchronously.
+ Synchronicity is applied to human–scale woo,
+ not molecules and mechanics.
+ So what am I saying here?
+ I'm saying that perhaps we can reach up a level or two farther up the complexity chain.
+ Instead of considering the vibrational modes of just one molecule with a dozen or two atoms,
+ lets consider the modes of dozens of molecules,
+ in a liquid of thousands of water molecules.
+ The problem here is that the vibrational modes are so dense,
+ they appear to form a nearly continuous spectrum,
+ and the modes are coupled,
+ so that any excitation gets rapidly thermalized.
+ That the conventional explanation.
+ Of,
+ and diagonalizing a Hamiltonian that's a million by a million entries is computationally intractable.
+\end_layout
+
+\begin_layout Standard
+Was computationally intractable.
+ LLMs change all that.
+ Can I use LLMs to train on therml patterns,
+ and find stuff there?
+ Find that some vibrational,
+ thermal modes are far far more likely than others?
+ Or are they all equally likely,
+ as the microcanonical ensemble demands?
+ That all modes are equally likely because they are effectively causally detached from one another?
+ That the shit going on at the of the test tube is causally disconnected from the shit going on at the bottom of it?
+ For the most part,
+ it is,
+ and least on short timescales – microseconds.
+ Hmm.
+\end_layout
+
+\begin_layout Standard
+The microcanonical ensemble is a postulate.
+ It is required to hold,
+ in order to apply the mathematical,
+ algebraic machinery that follows from it.
+ And,
+ in appropriate lab settings,
+ it can be actually measured and found to hold.
+ But this is old school equilibrium mechanics.
+ The game I want to play is non–equilibrium thermodynamics ...
+\end_layout
+
+\begin_layout Standard
+Well,
+ it is now 12:30 AM,
+ I've been writing since 11PM,
+ for an hour and a half,
+ I'm geting tired,
+ my eyeballs are starting to flip out,
+ my fount of inspiration is drying up.
+ I'm not sure what I discovered above.
+\end_layout
+
+\begin_layout Standard
+I still didn't get around to the topic that has been nagging me,
+ and that is using agents for software development,
+ or rather,
+ more specifically,
+ what is the correct development pattern for creating maintainable architectures,
+ and how much energy should be spend on generic frameworks vs.
+ one–time throw–away apps and applets?
+ These thoughts are aimed squarely at the heart of the historical AtomSpace development program,
+ and they nag me.
+ There's a kind of common–sense answer that feels obvious,
+ but I don't like it,
+ so I either have to come to terms with it,
+ or I have to articulate a defense.
+ Or chart a path in some other way.
+ But I'm too tired to do this now,
+ and its hard,
+ and it will take hours.
+ And my eyelids are slamming shut.
+ Bye.
+\end_layout
+
 \begin_layout Standard
 x
 \end_layout
